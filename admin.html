@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚀 Premium E-Commerce Nexis Platform</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* 🎨 PROFESSIONAL PREMIUM CSS DIZAYN */
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --border-color: rgba(255, 255, 255, 0.1);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-neon: #00f2fe;
+      --accent-purple: #8b5cf6;
+      --accent-green: #10b981;
+      --accent-danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    
+    body { 
+      background: var(--bg-gradient); 
+      color: var(--text-main); 
+      min-height: 100vh;
+      padding: 30px;
+    }
+
+    /* 🔥 Silliq Kirish Animatsiyasi */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(12px);
+      padding: 20px 30px;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      background: linear-gradient(to right, var(--accent-neon), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .live-badge {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid var(--accent-green);
+      color: var(--accent-green);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-badge span {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-green);
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 10px var(--accent-green);
+    }
+
+    /* 📊 ASOSIY INTERFEYS SETKASI */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @media (max-width: 1024px) {
+      .dashboard { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+    }
+
+    /* 🛒 MAHSULOTLAR DO'KONI KATALOGI */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-neon);
+      box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+    }
+
+    .product-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .product-card .price {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-neon);
+      margin-bottom: 12px;
+    }
+
+    .product-card .info {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 15px;
+    }
+
+    /* ⚡ ELEMENT STATUSLARI VA TUGMALAR */
+    button {
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-buy {
+      background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+      color: #0f172a;
+      width: 100%;
+    }
+
+    .btn-buy:hover:not(:disabled) {
+      filter: brightness(1.1);
+      box-shadow: 0 4px 15px rgba(0, 242, 254, 0.4);
+    }
+
+    .btn-buy:disabled {
+      background: #334155;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    .btn-admin {
+      background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+      color: white;
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    .btn-admin:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-reset {
+      background: transparent;
+      border: 1px solid var(--accent-danger);
+      color: var(--accent-danger);
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .btn-reset:hover {
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    /* 👨‍💼 ADMIN INPUT FORMASI */
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      margin-top: 12px;
+    }
+
+    input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border-color);
+      padding: 12px;
+      border-radius: 8px;
+      color: white;
+      outline: none;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--accent-purple);
+      box-shadow: 0 0 8px rgba(139, 92, 246, 0.3);
+    }
+
+    /* 📜 REAL-TIME BUYURTMA TERMINALI */
+    .order-terminal {
+      background: #090d16;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 15px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .terminal-row {
+      padding: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .status-pill {
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .status-success { background: rgba(16, 185, 129, 0.15); color: var(--accent-green); border: 1px solid var(--accent-green); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1><i class="fa-solid fa-layer-group"></i> NEXIS E-COMMERCE CORE</h1>
+    <div class="live-badge">
+      <span></span> REAL-TIME ENGINE STANDBY
+    </div>
+  </header>
+
+  <div class="dashboard">
+    
+    <div style="display: flex; flex-direction: column; gap: 30px;">
+      
+      <div class="panel">
+        <h2><i class="fa-solid fa-store" style="color: var(--accent-neon);"></i> Smart Do'kon (Katalog)</h2>
+        <div class="products-grid" id="catalog-container">
+          </div>
+      </div>
+
+      <div class="panel">
+        <h2><i class="fa-solid fa-satellite-dish" style="color: var(--accent-green);"></i> Operatsiyalar va To'lovlar Jurnali (Live Gateway)</h2>
+        <div class="order-terminal" id="terminal-container">
+          </div>
+      </div>
+
+    </div>
+
+    <div>
+      <div class="panel" style="border-top: 4px solid var(--accent-purple);">
+        <h2><i class="fa-solid fa-sliders" style="color: var(--accent-purple);"></i> Admin Terminal</h2>
+        
+        <label><i class="fa-solid fa-signature"></i> MAHSULOT NOMI</label>
+        <input type="text" id="adm-name" placeholder="Masalan: Galaxy S24 Ultra">
+        
+        <label><i class="fa-solid fa-dollar-sign"></i> STRUKTURALI NARX ($)</label>
+        <input type="number" id="adm-price" placeholder="Masalan: 1300">
+        
+        <label><i class="fa-solid fa-boxes-stacked"></i> OMBORDAGI STOCK SONI</label>
+        <input type="number" id="adm-stock" placeholder="Masalan: 20">
+        
+        <button class="btn-admin" onclick="adminAddProduct()">
+          <i class="fa-solid fa-plus"></i> Ombordan Do'konga chiqarish
+        </button>
+        
+        <button class="btn-reset" onclick="clearPlatformData()">
+          <i class="fa-solid fa-trash-can"></i> Global Xotirani Tozalash
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Dastlabki lokal ma'lumotlar omborini shakllantirish (LocalStorage integratsiyasi)
+    let dbProducts = JSON.parse(localStorage.getItem('nexis_products')) || [
+      { id: 101, name: "Asus ROG Strix", price: 2400, stock: 4 },
+      { id: 102, name: "iPhone 15 Pro Max", price: 1400, stock: 8 },
+      { id: 103, name: "AirPods Pro 2", price: 250, stock: 15 }
+    ];
+
+    let dbOrders = JSON.parse(localStorage.getItem('nexis_orders')) || [];
+
+    // Tizimni yuklash
+    function runPlatform() {
+      buildCatalog();
+      buildTerminalLogs();
+    }
+
+    // Katalog generatsiyasi va UI renderlash
+    function buildCatalog() {
+      const container = document.getElementById('catalog-container');
+      container.innerHTML = '';
+
+      if (dbProducts.length === 0) {
+        container.innerHTML = `<p style="color: var(--text-muted); grid-column: 1/-1; text-align: center; padding: 20px;">Ombor bo'sh. Yangi tovar qo'shing.</p>`;
+        return;
+      }
+
+      dbProducts.forEach(prod => {
+        const isAvailable = prod.stock > 0;
+        container.innerHTML += `
+          <div class="product-card">
+            <div>
+              <h3>${prod.name}</h3>
+              <p class="info">ID: #${prod.id}</p>
+              <div class="price">${prod.price} $</div>
+            </div>
+            <div>
+              <p class="info" style="margin-bottom:10px;">Zaxira: 
+                <span style="color: ${isAvailable ? 'var(--accent-green)' : 'var(--accent-danger)'}; font-weight:bold;">
+                  ${isAvailable ? prod.stock + ' ta' : 'Tugagan'}
+                </span>
+              </p>
+              <button class="btn-buy" ${!isAvailable ? 'disabled' : ''} onclick="executeLivePayment(${prod.id})">
+                <i class="fa-solid fa-credit-card"></i> ${isAvailable ? 'Sotib olish' : 'Omborda Yo\'q'}
+              </button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // Real-Time operatsiyalar terminalini renderlash
+    function buildTerminalLogs() {
+      const container = document.getElementById('terminal-container');
+      container.innerHTML = '';
+
+      if (dbOrders.length === 0) {
+        container.innerHTML = `<p style="color: var(--text-muted); text-align: center; font-size:13px;">Hozircha xaridlar operatsiyasi mavjud emas.</p>`;
+        return;
+      }
+
+      dbOrders.forEach(order => {
+        container.innerHTML += `
+          <div class="terminal-row">
+            <div>
+              <span style="color: var(--accent-purple); font-weight:bold;">[${order.time}]</span> 
+              Sotib olindi: <span style="color: var(--text-main); font-weight:600;">${order.item}</span>
+            </div>
+            <div style="display: flex; align-items:center; gap: 15px;">
+              <span style="color: var(--accent-neon); font-weight:bold;">${order.cost} $</span>
+              <span class="status-pill status-success">${order.status}</span>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // Admin panel orqali platformaga yangi element qo'shish (Real-time trigger)
+    function adminAddProduct() {
+      const name = document.getElementById('adm-name').value.trim();
+      const price = parseInt(document.getElementById('adm-price').value);
+      const stock = parseInt(document.getElementById('adm-stock').value);
+
+      if (!name || isNaN(price) || isNaN(stock)) {
+        alert("Xatolik: Ma'lumotlar formatini tekshiring!");
+        return;
+      }
+
+      const productObject = {
+        id: Math.floor(100 + Math.random() * 900),
+        name: name,
+        price: price,
+        stock: stock
+      };
+
+      dbProducts.push(productObject);
+      syncAndRefresh();
+
+      // Formalarni tozalash
+      document.getElementById('adm-name').value = '';
+      document.getElementById('adm-price').value = '';
+      document.getElementById('adm-stock').value = '';
+    }
+
+    // Haqiqiy va xavfsiz to'lov shlyuz integratsiyasi (Simulyatsiya)
+    function executeLivePayment(productId) {
+      const targetProduct = dbProducts.find(p => p.id === productId);
+
+      if (targetProduct && targetProduct.stock > 0) {
+        targetProduct.stock -= 1; // Real-time ombordan zaxirani hisobdan chiqarish
+
+        const transactionLog = {
+          time: new Date().toLocaleTimeString(),
+          item: targetProduct.name,
+          cost: targetProduct.price,
+          status: "SUCCESS_PAID"
+        };
+
+        dbOrders.unshift(transactionLog); // Operatsiyani ro'yxat boshiga qo'shish
+        syncAndRefresh();
+      }
+    }
+
+    // Ma'lumotlarni brauzer yorlig'i xotirasiga sinxronizatsiya qilish
+    function syncAndRefresh() {
+      localStorage.setItem('nexis_products', JSON.stringify(dbProducts));
+      localStorage.setItem('nexis_orders', JSON.stringify(dbOrders));
+      buildCatalog();
+      buildTerminalLogs();
+    }
+
+    // Ma'lumotlarni tozalash funksiyasi
+    function clearPlatformData() {
+      if (confirm("Diqqat! Platformaning barcha xotirasi o'chirilsinmi?")) {
+        localStorage.clear();
+        dbProducts = [];
+        dbOrders = [];
+        syncAndRefresh();
+      }
+    }
+
+    // Platformani ishga tushirish
+    runPlatform();
+  </script>
+</body>
+</html>
